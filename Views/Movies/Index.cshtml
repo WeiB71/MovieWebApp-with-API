@@ -1,0 +1,67 @@
+﻿@model List<MovieWebApp.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<h2 class="text-center my-4 fw-bold text-primary">🎬 Movie List</h2>
+
+<div class="d-flex justify-content-end mb-3">
+    <a href="/Movies/Create" class="btn btn-success">
+        <i class="bi bi-plus-circle"></i> Add New Movie
+    </a>
+</div>
+
+<table id="moviesTable" class="table table-striped table-hover table-bordered align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Year</th>
+            <th>Rating</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var movie in Model)
+        {
+            <tr>
+                <td>@movie.Title</td>
+                <td>@movie.Genre</td>
+                <td>@movie.Year</td>
+                <td>@movie.Rating</td>
+                <td class="text-center">
+                    <a href="/Movies/Delete/@movie.Id" class="btn btn-sm btn-danger">
+                        <i class="bi bi-trash"></i> Delete
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  
+    <!-- DataTables CSS + JS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+
+    <!-- Optional: Bootstrap styling for DataTables -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" />
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#moviesTable').DataTable({
+                "pageLength": 5,
+                "lengthMenu": [5, 10, 20],
+                "language": {
+                    "search": "🔍 Search Movies:",
+                    "lengthMenu": "Show _MENU_ entries"
+                }
+            });
+        });
+    </script>
+}
